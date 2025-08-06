@@ -1,0 +1,563 @@
+<html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>卡券商城 - 贴心优惠，放心选购</title>
+    <!-- 引入Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入Font Awesome图标库 -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- 自定义配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#E53E3E', // 红色主色调
+                        secondary: '#4CAF50', // 绿色辅助色，增加亲和力
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .card-hover {
+                @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+            }
+            .btn-primary {
+                @apply bg-primary text-white px-3 py-1 rounded hover:bg-primary/90 text-sm;
+            }
+            .btn-secondary {
+                @apply bg-secondary text-white px-3 py-1 rounded hover:bg-secondary/90 text-sm;
+            }
+            .trust-badge {
+                @apply flex items-center text-xs text-gray-600 mt-1;
+            }
+            .user-comment {
+                @apply bg-gray-50 p-3 rounded-lg text-sm border border-gray-100;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <!-- 导航栏 -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <!-- 网站Logo -->
+                <a href="#" class="text-primary font-bold text-2xl flex items-center">
+                    <i class="fa fa-credit-card mr-2"></i>
+                    <span>贴心卡券</span>
+                </a>
+                
+                <!-- 导航链接 -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#" class="text-gray-700 hover:text-primary transition">首页</a>
+                    <a href="#all-cards" class="text-gray-700 hover:text-primary transition">全部卡券</a>
+                    <a href="#" class="text-gray-700 hover:text-primary transition">优惠活动</a>
+                    <a href="#" class="text-gray-700 hover:text-primary transition">帮助中心</a>
+                </nav>
+                
+                <!-- 用户区域 -->
+                <div class="flex items-center space-x-4">
+                    <a href="#" class="text-gray-700 hover:text-primary transition hidden md:block">
+                        <i class="fa fa-user-circle text-xl"></i>
+                    </a>
+                    <!-- 购物车 -->
+                    <div class="relative">
+                        <a href="#" class="text-gray-700 hover:text-primary transition">
+                            <i class="fa fa-shopping-cart text-xl"></i>
+                            <span id="cart-count" class="absolute -top-2 -right-2 bg-primary text-white text-xs w-5 h-5 flex items-center justify-center rounded-full">0</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主横幅 -->
+    <section class="bg-gradient-to-r from-primary/90 to-primary text-white py-16 md:py-24">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-3xl md:text-5xl font-bold mb-4">用对卡，省更多</h1>
+            <p class="text-lg md:text-xl max-w-2xl mx-auto opacity-90 mb-8">正规卡券，低价入手，已为100万+用户节省超3亿元</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#all-cards" class="bg-white text-primary font-medium px-6 py-3 rounded-lg hover:bg-gray-100 transition inline-block">
+                    立即选购 <i class="fa fa-arrow-right ml-1"></i>
+                </a>
+                <a href="#" class="bg-transparent border-2 border-white text-white font-medium px-6 py-3 rounded-lg hover:bg-white/10 transition inline-block">
+                    新手指南 <i class="fa fa-question-circle ml-1"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 信任背书 -->
+    <section class="py-6 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-wrap justify-center items-center gap-8 md:gap-16">
+                <div class="flex items-center text-gray-500">
+                    <i class="fa fa-shield text-2xl mr-2 text-secondary"></i>
+                    <span>正品保障</span>
+                </div>
+                <div class="flex items-center text-gray-500">
+                    <i class="fa fa-bolt text-2xl mr-2 text-secondary"></i>
+                    <span>自动发货</span>
+                </div>
+                <div class="flex items-center text-gray-500">
+                    <i class="fa fa-headphones text-2xl mr-2 text-secondary"></i>
+                    <span>7×12小时客服</span>
+                </div>
+                <div class="flex items-center text-gray-500">
+                    <i class="fa fa-exchange text-2xl mr-2 text-secondary"></i>
+                    <span>售后无忧</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 分类标签导航 -->
+    <section class="py-6 bg-white border-t border-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="flex overflow-x-auto pb-2 space-x-4">
+                <button class="category-btn whitespace-nowrap px-4 py-2 bg-primary text-white rounded-full" data-category="all">全部卡券</button>
+                <button class="category-btn whitespace-nowrap px-4 py-2 bg-gray-100 hover:bg-gray-200 rounded-full transition" data-category="operator">运营商卡</button>
+                <button class="category-btn whitespace-nowrap px-4 py-2 bg-gray-100 hover:bg-gray-200 rounded-full transition" data-category="ecommerce">电商购物卡</button>
+                <button class="category-btn whitespace-nowrap px-4 py-2 bg-gray-100 hover:bg-gray-200 rounded-full transition" data-category="energy">能源卡</button>
+                <button class="category-btn whitespace-nowrap px-4 py-2 bg-gray-100 hover:bg-gray-200 rounded-full transition" data-category="supermarket">商超卡</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 首单特惠区 -->
+    <section class="py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold flex items-center">
+                    <i class="fa fa-fire text-orange-500 mr-2"></i>新人专享福利
+                </h2>
+                <span class="text-sm text-gray-500">仅限新用户首次购买</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-6 gap-6">
+                <!-- 电信新人测试卡 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover border-2 border-primary relative" data-category="operator">
+                    <span class="absolute top-2 left-2 bg-primary text-white text-xs px-2 py-1 rounded">首单特惠</span>
+                    <div class="h-40 bg-gradient-to-br from-blue-50 to-indigo-50 flex items-center justify-center p-4">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/bc1cb8ddcbc54b16b1226e88b545b974~tplv-a9rns2rl98-image.image?rcl=202508061853406146C1F33E326082661E&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1755082421&amp;x-signature=E5E5AdSaFcLnsmL5ETjwbEQeufI%3D" alt="电信充值卡" class="max-h-full object-contain">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-gray-800 mb-1">新人专享❗电信话费50元</h3>
+                        <p class="text-xs text-gray-500 mb-2">50元面值 | 自动充值</p>
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <span class="text-primary font-bold text-lg">¥45</span>
+                                <span class="text-gray-400 text-xs line-through ml-1">¥50</span>
+                            </div>
+                            <button onclick="addToCart(45, '电信话费卡', '50元面值')" class="btn-primary">
+                                <i class="fa fa-shopping-cart mr-1"></i> 抢
+                            </button>
+                        </div>
+                        <div class="trust-badge">
+                            <i class="fa fa-user-circle mr-1"></i> 已有2,389人购买
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 商品展示区 -->
+    <section id="all-cards" class="py-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+                
+                <!-- 运营商卡（电信+移动） -->
+                <!-- 电信10张套餐 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover" data-category="operator">
+                    <div class="h-40 bg-gradient-to-br from-blue-50 to-indigo-50 flex items-center justify-center p-4">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/3dd10e1ac5134b9c8fa2d80db94b470e~tplv-a9rns2rl98-image.image?rcl=20250806192652322F665CF344253B217A&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1755084413&amp;x-signature=6XgkGtkQ4sr04oVYlrYxOSZMsDA%3D" alt="电信充值卡" class="max-h-full object-contain">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-gray-800 mb-1">电信话费100元x10张</h3>
+                        <p class="text-xs text-gray-500 mb-2">赠5张 | 到手15张</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold text-lg">¥850</span>
+                            <button onclick="addToCart(850, '电信话费卡', '100元x10张')" class="btn-primary">
+                                <i class="fa fa-shopping-cart mr-1"></i> 加入
+                            </button>
+                        </div>
+                        <div class="trust-badge">
+                            <i class="fa fa-star text-yellow-400 mr-1"></i> 4.9分 (126)
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 电信25张套餐 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover" data-category="operator">
+                    <div class="h-40 bg-gradient-to-br from-blue-50 to-indigo-50 flex items-center justify-center p-4">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/f18418abf661479bad7fa047fbba2450~tplv-a9rns2rl98-image.image?rcl=20250806192702391F46F378611A7D2F58&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1755084422&amp;x-signature=7VR7K%2BNRtzvGO6g47rZ0ZR%2BW80s%3D" alt="电信充值卡" class="max-h-full object-contain">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-gray-800 mb-1">电信话费100元x25张</h3>
+                        <p class="text-xs text-gray-500 mb-2">赠8张 | 到手33张</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold text-lg">¥2000</span>
+                            <button onclick="addToCart(2000, '电信话费卡', '100元x25张')" class="btn-primary">
+                                <i class="fa fa-shopping-cart mr-1"></i> 加入
+                            </button>
+                        </div>
+                        <div class="trust-badge">
+                            <i class="fa fa-star text-yellow-400 mr-1"></i> 4.8分 (89)
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 移动10张套餐 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover" data-category="operator">
+                    <div class="h-40 bg-gradient-to-br from-blue-50 to-blue-100 flex items-center justify-center p-4">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/ce1a2b4150c64ff9b20a38679575becf~tplv-a9rns2rl98-image.image?rcl=202508061927466F0B0410BE9B68085898&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1755084467&amp;x-signature=x3LGgjKNKLLNCF7ZJwbS6G5RkxI%3D" alt="移动充值卡" class="max-h-full object-contain">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-gray-800 mb-1">移动话费100元x10张</h3>
+                        <p class="text-xs text-gray-500 mb-2">赠5张 | 到手15张</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold text-lg">¥850</span>
+                            <button onclick="addToCart(850, '移动话费卡', '100元x10张')" class="btn-primary">
+                                <i class="fa fa-shopping-cart mr-1"></i> 加入
+                            </button>
+                        </div>
+                        <div class="trust-badge">
+                            <i class="fa fa-star text-yellow-400 mr-1"></i> 4.9分 (215)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 电商购物卡 -->
+                <!-- 京东E卡1000面值 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover" data-category="ecommerce">
+                    <div class="h-40 bg-gradient-to-br from-yellow-50 to-orange-50 flex items-center justify-center p-4">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/e269f77a901d4ca9a03366aa96314f9b~tplv-a9rns2rl98-image.image?rcl=202508061850494F02444F8FEF806ECCAA&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1755082249&amp;x-signature=wJst6TR3ATvgg1QmbBdiBtsXz%2BA%3D" alt="京东E卡" class="max-h-full object-contain">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-gray-800 mb-1">京东E卡1000元</h3>
+                        <p class="text-xs text-gray-500 mb-2">1张 | 自动发货</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold text-lg">¥830</span>
+                            <button onclick="addToCart(830, '京东E卡', '1000元x1张')" class="btn-primary">
+                                <i class="fa fa-shopping-cart mr-1"></i> 加入
+                            </button>
+                        </div>
+                        <div class="trust-badge">
+                            <i class="fa fa-star text-yellow-400 mr-1"></i> 4.7分 (356)
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 京东E卡3000面值 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover" data-category="ecommerce">
+                    <div class="h-40 bg-gradient-to-br from-yellow-50 to-orange-50 flex items-center justify-center p-4">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/7818e162e93e4e9f94075f528ea509c8~tplv-a9rns2rl98-image.image?rcl=20250806192810A438EDEA6CBCE86BE3BD&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1755084490&amp;x-signature=FFYyWh5KRWHBOIoeI5eFp9v5Hng%3D" alt="京东E卡" class="max-h-full object-contain">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-gray-800 mb-1">京东E卡1000元x3张</h3>
+                        <p class="text-xs text-gray-500 mb-2">赠1张 | 到手4张</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold text-lg">¥2250</span>
+                            <button onclick="addToCart(2250, '京东E卡', '1000元x3张')" class="btn-primary">
+                                <i class="fa fa-shopping-cart mr-1"></i> 加入
+                            </button>
+                        </div>
+                        <div class="trust-badge">
+                            <i class="fa fa-star text-yellow-400 mr-1"></i> 4.8分 (178)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 能源卡 -->
+                <!-- 中石化1000面值 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover" data-category="energy">
+                    <div class="h-40 bg-gradient-to-br from-red-50 to-orange-50 flex items-center justify-center p-4">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/5bda07a4914443419162a85624ebcd9a~tplv-a9rns2rl98-image.image?rcl=202508061928307C1A1CB283DEF277E800&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1755084510&amp;x-signature=rS7LDGZBPIO8wUcXbSztW3UIdLw%3D" alt="中石化油卡" class="max-h-full object-contain">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-gray-800 mb-1">中石化油卡1000元</h3>
+                        <p class="text-xs text-gray-500 mb-2">1张 | 全国通用</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold text-lg">¥830</span>
+                            <button onclick="addToCart(830, '中石化油卡', '1000元x1张')" class="btn-primary">
+                                <i class="fa fa-shopping-cart mr-1"></i> 加入
+                            </button>
+                        </div>
+                        <div class="trust-badge">
+                            <i class="fa fa-star text-yellow-400 mr-1"></i> 4.6分 (97)
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 中石化2000面值 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover" data-category="energy">
+                    <div class="h-40 bg-gradient-to-br from-red-50 to-orange-50 flex items-center justify-center p-4">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/a6b9e11bf858435795cfd396e96d97e7~tplv-a9rns2rl98-image.image?rcl=20250806192842D5326FD33C765DF25EC1&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1755084522&amp;x-signature=TuN3MaV89usUjyCnwmJr0bPsx6E%3D" alt="中石化油卡" class="max-h-full object-contain">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-gray-800 mb-1">中石化油卡1000元x2张</h3>
+                        <p class="text-xs text-gray-500 mb-2">赠1张 | 到手3张</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold text-lg">¥1600</span>
+                            <button onclick="addToCart(1600, '中石化油卡', '1000元x2张')" class="btn-primary">
+                                <i class="fa fa-shopping-cart mr-1"></i> 加入
+                            </button>
+                        </div>
+                        <div class="trust-badge">
+                            <i class="fa fa-star text-yellow-400 mr-1"></i> 4.7分 (63)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 商超卡 -->
+                <!-- 天猫购物卡 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover" data-category="supermarket">
+                    <div class="h-40 bg-gradient-to-br from-orange-50 to-yellow-50 flex items-center justify-center p-4">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/a55cc55b6b6645ffb3605d044363bb89~tplv-a9rns2rl98-image.image?rcl=20250806192858E9238985054EC1897719&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1755084539&amp;x-signature=RJuxGZ6g7lthIpRHjJmkPCTQl%2BE%3D" alt="天猫购物卡" class="max-h-full object-contain">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-gray-800 mb-1">天猫购物卡1000元</h3>
+                        <p class="text-xs text-gray-500 mb-2">1张 | 自动发货</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold text-lg">¥830</span>
+                            <button onclick="addToCart(830, '天猫购物卡', '1000元x1张')" class="btn-primary">
+                                <i class="fa fa-shopping-cart mr-1"></i> 加入
+                            </button>
+                        </div>
+                        <div class="trust-badge">
+                            <i class="fa fa-star text-yellow-400 mr-1"></i> 4.8分 (204)
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 沃尔玛礼品卡 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover" data-category="supermarket">
+                    <div class="h-40 bg-gradient-to-br from-blue-50 to-purple-50 flex items-center justify-center p-4">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/e0431b9d461247abbc170326e3308c14~tplv-a9rns2rl98-image.image?rcl=202508061929134E761A0A689F637D95DC&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1755084554&amp;x-signature=AtIhpbEWxY4cqyVMj6b%2BYC4jruI%3D" alt="沃尔玛礼品卡" class="max-h-full object-contain">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-gray-800 mb-1">沃尔玛礼品卡1000元</h3>
+                        <p class="text-xs text-gray-500 mb-2">1张 | 全国通用</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold text-lg">¥830</span>
+                            <button onclick="addToCart(830, '沃尔玛礼品卡', '1000元x1张')" class="btn-primary">
+                                <i class="fa fa-shopping-cart mr-1"></i> 加入
+                            </button>
+                        </div>
+                        <div class="trust-badge">
+                            <i class="fa fa-star text-yellow-400 mr-1"></i> 4.9分 (156)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 用户评价区 -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl font-bold mb-8 text-center">用户真实评价</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="user-comment">
+                    <div class="flex items-center mb-2">
+                        <img src="https://picsum.photos/seed/user1/40/40" alt="用户头像" class="w-8 h-8 rounded-full mr-2">
+                        <div>
+                            <p class="font-medium text-sm">李先生</p>
+                            <div class="text-yellow-400 text-xs">
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-700">京东E卡很划算，比直接买便宜不少，到账速度很快，不到5分钟就收到了，已经是第三次购买了。</p>
+                    <p class="text-gray-500 text-xs mt-2">2025-08-06 购买了京东E卡1000元</p>
+                </div>
+                
+                <div class="user-comment">
+                    <div class="flex items-center mb-2">
+                        <img src="https://picsum.photos/seed/user2/40/40" alt="用户头像" class="w-8 h-8 rounded-full mr-2">
+                        <div>
+                            <p class="font-medium text-sm">张女士</p>
+                            <div class="text-yellow-400 text-xs">
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star-half-o"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-700">电信话费卡充值很方便，新人优惠很给力，客服态度也很好，有问题及时解答了，推荐购买。</p>
+                    <p class="text-gray-500 text-xs mt-2">2025-08-05 购买了电信话费100元*25张</p>
+                </div>
+                
+                <div class="user-comment">
+                    <div class="flex items-center mb-2">
+                        <img src="https://picsum.photos/seed/user3/40/40" alt="用户头像" class="w-8 h-8 rounded-full mr-2">
+                        <div>
+                            <p class="font-medium text-sm">王先生</p>
+                            <div class="text-yellow-400 text-xs">
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-700">中石化油卡性价比很高，公司采购一直在这买，批量购买还有额外优惠，值得信赖的平台。</p>
+                    <p class="text-gray-500 text-xs mt-2">2025-08-06 购买了中石化油卡1000元x2张</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 常见问题 -->
+    <section class="py-12 bg-gray-50">
+        <div class="container mx-auto px-4 max-w-3xl">
+            <h2 class="text-2xl font-bold mb-8 text-center">常见问题</h2>
+            <div class="space-y-4">
+                <div class="bg-white p-4 rounded-lg shadow-sm">
+                    <h3 class="font-semibold mb-2 flex items-center">
+                        <i class="fa fa-question-circle text-primary mr-2"></i> 卡券如何使用？
+                    </h3>
+                    <p class="text-gray-600 text-sm">购买后我们会通过短信和站内信发送卡密或兑换链接，您只需按照提示在对应平台兑换即可使用。</p>
+                </div>
+                
+                <div class="bg-white p-4 rounded-lg shadow-sm">
+                    <h3 class="font-semibold mb-2 flex items-center">
+                        <i class="fa fa-question-circle text-primary mr-2"></i> 购买后多久能收到卡券？
+                    </h3>
+                    <p class="text-gray-600 text-sm">大部分商品都是自动发货，付款成功后5分钟内即可收到；少数特殊商品会在24小时内人工发货。</p>
+                </div>
+                
+                <div class="bg-white p-4 rounded-lg shadow-sm">
+                    <h3 class="font-semibold mb-2 flex items-center">
+                        <i class="fa fa-question-circle text-primary mr-2"></i> 可以退换货吗？
+                    </h3>
+                    <p class="text-gray-600 text-sm">虚拟商品一旦发货成功，不支持退换货，请您确认需求后再购买。如遇卡密无法使用，请联系客服处理。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-gray-800 text-white py-12 mt-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">贴心卡券</h3>
+                    <p class="text-gray-400 text-sm">专业的卡券销售平台，为您提供安全、优惠、便捷的卡券购买体验，让每一分钱都花在刀刃上。</p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">帮助中心</h3>
+                    <ul class="text-gray-400 text-sm space-y-2">
+                        <li><a href="#" class="hover:text-white transition">购买指南</a></li>
+                        <li><a href="#" class="hover:text-white transition">使用方法</a></li>
+                        <li><a href="#" class="hover:text-white transition">常见问题</a></li>
+                        <li><a href="#" class="hover:text-white transition">投诉建议</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">关于我们</h3>
+                    <ul class="text-gray-400 text-sm space-y-2">
+                        <li><a href="#" class="hover:text-white transition">公司简介</a></li>
+                        <li><a href="#" class="hover:text-white transition">联系方式</a></li>
+                        <li><a href="#" class="hover:text-white transition">隐私政策</a></li>
+                        <li><a href="#" class="hover:text-white transition">用户协议</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">联系客服</h3>
+                    <ul class="text-gray-400 text-sm space-y-2">
+                        <li class="flex items-center"><i class="fa fa-phone mr-2"></i> 400-123-4567</li>
+                        <li class="flex items-center"><i class="fa fa-weixin text-xl mr-2"></i> 贴心卡券服务号</li>
+                        <li class="flex items-center"><i class="fa fa-envelope mr-2"></i> kefu@tiexincard.com</li>
+                        <li class="flex items-center"><i class="fa fa-clock-o mr-2"></i> 9:00-21:00 全年无休</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-500 text-sm">
+                <p>© 2023 贴心卡券 版权所有 | 营业执照：XXXXXXXXXX</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 功能脚本 -->
+    <script>
+        // 分类筛选功能
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        const cardItems = document.querySelectorAll('[data-category]');
+        
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // 更新按钮样式
+                categoryBtns.forEach(b => {
+                    b.classList.remove('bg-primary', 'text-white');
+                    b.classList.add('bg-gray-100', 'hover:bg-gray-200');
+                });
+                btn.classList.remove('bg-gray-100', 'hover:bg-gray-200');
+                btn.classList.add('bg-primary', 'text-white');
+                
+                // 筛选卡片
+                const category = btn.getAttribute('data-category');
+                cardItems.forEach(card => {
+                    if (category === 'all' || card.getAttribute('data-category') === category) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // 购物车功能
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        
+        function updateCartCount() {
+            document.getElementById('cart-count').textContent = cart.length;
+        }
+        
+        function addToCart(price, name, specification) {
+            cart.push({
+                id: Date.now(),
+                name,
+                specification,
+                price,
+                quantity: 1
+            });
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            showToast(`${name}已加入购物车`);
+        }
+        
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'fixed bottom-4 left-1/2 transform -translate-x-1/2 bg-gray-800 text-white px-4 py-2 rounded-lg shadow-lg z-50';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'transition-opacity', 'duration-300');
+                setTimeout(() => toast.remove(), 300);
+            }, 2000);
+        }
+        
+        // 初始化购物车计数
+        updateCartCount();
+    </script>
+
+
+</body></html>
